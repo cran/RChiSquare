@@ -1,0 +1,34 @@
+Package: RChiSquare
+Type: Package
+Title: Chi-Square Tests, Power and Sample Size for Discrete and
+        Continuous Data in One, Two or Three Dimensions
+Version: 1.0.0
+Authors@R: 
+    person(given = "Wolfgang",
+           family = "Rolke",
+           role = c("aut", "cre"),
+           email = "wolfgang.rolke@upr.edu",
+           comment = c(ORCID = "0000-0002-3514-726X"))
+Description: Cressie-Read power-divergence goodness-of-fit and two-sample tests for
+    one, two and three dimensional data. Continuous data support equal-space and
+    equal-probability partitions, simulation power, and analytic
+    fixed-alternative power. Discrete goodness-of-fit tests support raw or
+    value-count data with explicit support, expected-count cell merging,
+    and analytic and simulation power calculations. The package includes a routine for sample size
+    estimation and planning as well as a 'shiny' app for one-dimensional data.
+    For references see the vignette.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats, graphics, utils, parallel, ggplot2, shiny
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0), pkgload
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
+NeedsCompilation: no
+Packaged: 2026-11-05 13:22:31 UTC; Wolfgang
+Author: Wolfgang Rolke [aut, cre] (ORCID:
+    <https://orcid.org/0000-0002-3514-726X>)
+Maintainer: Wolfgang Rolke <wolfgang.rolke@upr.edu>
+Repository: CRAN
+Date/Publication: 2026-11-26 11:00:14 UTC

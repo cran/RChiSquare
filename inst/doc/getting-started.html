@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting started with RChiSquare</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting started with RChiSquare</h1>
+
+
+
+<div id="what-is-rchisquare-for" class="section level2">
+<h2>What is RChiSquare for?</h2>
+<p><strong>RChiSquare</strong> provides chi-square <span class="citation">(<a href="#ref-pearson1900">Pearson 1900</a>)</span>
+and Cressie–Read power-divergence <span class="citation">(<a href="#ref-cressieread1984">Cressie and Read 1984</a>)</span> tests for
+goodness-of-fit and for comparing two independent samples. It supports
+both <strong>discrete observations</strong> (categories, counts, or
+integer-valued variables) and <strong>continuous observations</strong>,
+including multivariate data. The same public entry point,
+<code>chi_test()</code>, selects the appropriate test from the data
+type, dimension, and problem. The public interface infers the problem
+and dimension from the supplied inputs. For discrete numeric data,
+specify <code>type = &quot;discrete&quot;</code> when automatic classification
+might be ambiguous.</p>
+<p>A <strong>goodness-of-fit (GOF) test</strong> compares one sample
+with a fully specified null distribution, possibly including parameters
+estimated from the sample. A <strong>two-sample test</strong> asks
+whether two independent samples have the same distribution, without
+requiring the user to specify that common distribution. In both cases
+the package groups observations into cells and compares observed and
+expected counts. Small cells may be merged, because the chi-square
+approximation becomes unreliable when expected counts are too low. Each
+estimated parameter reduces the degrees of freedom by one <span class="citation">(<a href="#ref-fisher1922">Fisher 1922</a>)</span>.</p>
+<p>For continuous observations, the package can form <strong>equal-space
+(ES)</strong> or <strong>equal-probability (EP)</strong> partitions. ES
+uses intervals of comparable width; EP uses intervals with comparable
+probability under the relevant reference distribution. In multiple
+dimensions, partitions form rectangular grids. Users can choose
+<code>nbins</code> or supply exact boundaries through <code>bins</code>,
+in both the tests and the power calculations. Discrete data instead use
+their natural categories, with merging as needed.</p>
+<p>The package also estimates <strong>statistical power</strong> under a
+specified alternative using <code>chi_power()</code>, searches for a
+sample size meeting a power target using <code>chi_sample_size()</code>,
+and compares analytic and simulation-based power calculations using
+<code>compare_power()</code>. Simulation estimates have Monte Carlo
+uncertainty, so a small replication count is useful for exploration but
+not for a final study design. The analytic calculations rely on
+large-sample approximations; they use an alternative CDF or probability
+mass function when one is supplied and otherwise estimate the
+alternative cell probabilities from generated data.</p>
+<p>The examples rely on automatic problem and dimension detection.
+Discrete examples specify <code>type = &quot;discrete&quot;</code> where numeric
+values could be mistaken for continuous ones.</p>
+</div>
+<div id="basic-workflow" class="section level2">
+<h2>Basic workflow</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="at">mean =</span> <span class="fl">0.25</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(x, <span class="st">&quot;pnorm&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>res</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt;  Pearson goodness-of-fit test (continuous, 1D)</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; data:  x</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt;    statistic df p.value cells</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; ES     8.846  6 0.18240     7</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt; EP     12.17  6 0.05828     7</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; ES = equal-space, EP = equal-probability partition; choose one in advance.</span></span></code></pre></div>
+<p>As with <code>ks.test()</code>, the null distribution can be given by
+name, with fixed parameters passed by name
+(<code>chi_test(x, &quot;pnorm&quot;, mean = 1, sd = 2)</code>); a CDF function
+such as <code>y = pnorm</code> works as well. In a two-sample test,
+<code>y</code> is the second dataset. Printing gives a compact report;
+<code>summary(res)</code> adds fitted parameters and the cells,
+<code>RChiSquare::chi_cells(res, &quot;EP&quot;)</code> returns the cells
+(observed and expected counts, residuals and each cell’s contribution to
+the statistic), and <code>RChiSquare::as_htest(res, &quot;EP&quot;)</code>
+converts the result to a standard <code>htest</code> object.</p>
+<p>For continuous data the result has one row for each partition. Decide
+in advance which partition to use, and use <code>partition = &quot;ES&quot;</code>
+or <code>&quot;EP&quot;</code> to report only that one: choosing the smaller
+p-value after seeing both inflates the Type I error.</p>
+<p>The result is a numeric table (continuous data) or a named vector
+(discrete data) with entries <code>statistic</code>,
+<code>p.value</code>, <code>df</code>, <code>K</code> (final cells) and
+<code>reject</code>. For continuous tests use
+<code>res[, c(&quot;statistic&quot;, &quot;p.value&quot;, &quot;df&quot;, &quot;K&quot;)]</code>; for discrete
+tests use <code>res[c(&quot;statistic&quot;, &quot;p.value&quot;, &quot;df&quot;, &quot;K&quot;)]</code>. Choose
+a significance threshold when interpreting the p-values; the test itself
+does not require a particular threshold.</p>
+</div>
+<div id="the-interface-at-a-glance" class="section level2">
+<h2>The interface at a glance</h2>
+<p>Estimated parameters are named in <code>phat</code>; starting values
+come from the moments of the data and the final estimates minimize the
+chi-square statistic on the final cells. Estimating the parameters on
+the cells keeps the usual chi-square reference distribution with <span class="math inline">\(K-1-r\)</span> degrees of freedom for <span class="math inline">\(r\)</span> estimated parameters; maximum
+likelihood estimates from the raw data would change the limiting
+distribution <span class="citation">(<a href="#ref-ChernoffLehmann1954">Chernoff and Lehmann 1954</a>)</span>.
+Large-sample theory for cells that depend on the data is given by <span class="citation">Moore and Spruill (<a href="#ref-moore_spruill_1975">1975</a>)</span>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(x, <span class="st">&quot;pnorm&quot;</span>, <span class="at">phat =</span> <span class="fu">c</span>(<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;sd&quot;</span>), <span class="at">partition =</span> <span class="st">&quot;EP&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">summary</span>(res)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; Pearson goodness-of-fit test (continuous, 1D) </span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; data:  x</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; Type: continuous  | Dimension: 1D </span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;    statistic df p.value cells</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; EP     3.059  6  0.8014     9</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; Final fitted parameters (minimum chi-square on the final cells):</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;      mean    sd</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; EP 0.2284 1.011</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; Cells (EP partition) - see chi_cells():</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;                cell observed expected residual contribution</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;     [-Inf, -0.9703)       24    23.56  0.09053     0.008195</span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;  [-0.9703, -0.5293)       18    21.78  -0.8107       0.6573</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt;  [-0.5293, -0.2062)       25    21.37   0.7847       0.6158</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;  [-0.2062, 0.07526)       24    21.24   0.5988       0.3586</span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt;   [0.07526, 0.3455)       20    21.27  -0.2755      0.07591</span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt;    [0.3455, 0.6271)       18    21.45  -0.7442       0.5538</span></span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt;    [0.6271, 0.9501)       25    21.81   0.6835       0.4671</span></span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt;     [0.9501, 1.391)       20    22.52  -0.5313       0.2823</span></span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt;        [1.391, Inf]       26       25   0.2007      0.04029</span></span></code></pre></div>
+<p>Categorical data take a vector of category probabilities, as in
+<code>chisq.test()</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>colour <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">&quot;red&quot;</span>, <span class="st">&quot;green&quot;</span>, <span class="st">&quot;blue&quot;</span>), <span class="dv">150</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(.<span class="dv">5</span>, .<span class="dv">3</span>, .<span class="dv">2</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(colour, <span class="at">p =</span> <span class="fu">c</span>(<span class="at">red =</span> .<span class="dv">5</span>, <span class="at">green =</span> .<span class="dv">3</span>, <span class="at">blue =</span> .<span class="dv">2</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;  Pearson goodness-of-fit test (discrete, 1D)</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; data:  colour</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;  statistic df p.value cells</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;      1.769  2  0.4129     3</span></span></code></pre></div>
+<p>Two samples can also be given with a formula and a grouping variable
+with two levels:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(mag <span class="sc">~</span> depth <span class="sc">&gt;</span> <span class="dv">300</span>, <span class="at">data =</span> datasets<span class="sc">::</span>quakes)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;  Pearson two-sample test (discrete, 1D)</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; data:  mag by depth &gt; 300</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;  statistic df   p.value cells</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;      73.23 18 1.275e-08    19</span></span></code></pre></div>
+<p>Missing values are removed with a message.</p>
+<div id="looking-inside-a-result" class="section level3">
+<h3>Looking inside a result</h3>
+<p><code>chi_cells()</code> lists the final cells with observed and
+expected counts, Pearson residuals and each cell’s contribution to the
+statistic; the contributions sum to the statistic.
+<code>as_htest()</code> returns a standard <code>htest</code> object for
+code that expects one.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(x, <span class="st">&quot;pnorm&quot;</span>, <span class="at">partition =</span> <span class="st">&quot;EP&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_cells</span>(res, <span class="st">&quot;EP&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;                cell observed expected   residual contribution</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; 1    [-Inf, -1.068)       21 28.57143 -1.4164846   2.00642857</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; 2 [-1.068, -0.5659)       16 28.57143 -2.3518989   5.53142857</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; 3  [-0.5659, -0.18)       33 28.57143  0.8285098   0.68642857</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; 4     [-0.18, 0.18)       28 28.57143 -0.1069045   0.01142857</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; 5    [0.18, 0.5659)       30 28.57143  0.2672612   0.07142857</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; 6   [0.5659, 1.068)       36 28.57143  1.3897585   1.93142857</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; 7      [1.068, Inf]       36 28.57143  1.3897585   1.93142857</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">as_htest</span>(res, <span class="st">&quot;EP&quot;</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;  Pearson goodness-of-fit test (continuous, 1D)</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; data:  x</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; X-squared = 12.17, df = 6, p-value = 0.05828</span></span></code></pre></div>
+</div>
+</div>
+<div id="continuous-data-one-dimension" class="section level2">
+<h2>Continuous data: one dimension</h2>
+<div id="goodness-of-fit" class="section level3">
+<h3>Goodness-of-fit</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">102</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">240</span>, <span class="at">mean =</span> <span class="fl">0.35</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  x, <span class="st">&quot;pnorm&quot;</span>, <span class="at">nbins =</span> <span class="dv">7</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>)</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;    statistic      p.value df K</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; ES  40.29422 3.987158e-07  6 7</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; EP  35.27500 3.811754e-06  6 7</span></span></code></pre></div>
+<p>To choose boundaries yourself, use a vector that spans the range
+(here, the whole real line). The package can still merge cells when
+their expected counts are too small.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  x, <span class="at">y =</span> pnorm,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">bins =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="sc">-</span><span class="fl">1.5</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="cn">Inf</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;    statistic     p.value df K</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; ES  42.10983 1.58297e-08  4 5</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; EP  42.10983 1.58297e-08  4 5</span></span></code></pre></div>
+</div>
+<div id="two-independent-samples" class="section level3">
+<h3>Two independent samples</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">103</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">180</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">210</span>, <span class="at">mean =</span> <span class="fl">0.4</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  x, y, <span class="at">nbins =</span> <span class="dv">7</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>)</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;    statistic    p.value df K</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; ES  11.33627 0.04510572  5 6</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; EP  12.77439 0.04676189  6 7</span></span></code></pre></div>
+</div>
+</div>
+<div id="discrete-data-one-dimension" class="section level2">
+<h2>Discrete data: one dimension</h2>
+<div id="goodness-of-fit-1" class="section level3">
+<h3>Goodness-of-fit</h3>
+<p>A binomial null is given by name, with its parameters fixed through
+<code>...</code>. A CDF function, such as
+<code>function(z) pbinom(z, 5, 0.4)</code>, works as well.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">104</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">300</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">prob =</span> <span class="fl">0.4</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(x, <span class="st">&quot;pbinom&quot;</span>, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">prob =</span> <span class="fl">0.4</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;  Pearson goodness-of-fit test (discrete, 1D)</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; data:  x</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;  statistic df p.value cells</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;      1.299  4  0.8615     5</span></span></code></pre></div>
+<p>Parameters can also be estimated. The <code>discoveries</code> data
+set gives the number of great inventions and scientific discoveries in
+each year from 1860 to 1959. Are these counts Poisson? Small tail
+categories are merged, and one degree of freedom is lost for the
+estimated rate.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(<span class="fu">as.numeric</span>(datasets<span class="sc">::</span>discoveries), <span class="st">&quot;ppois&quot;</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>                            <span class="at">phat =</span> <span class="st">&quot;lambda&quot;</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">summary</span>(res)</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt; Pearson goodness-of-fit test (discrete, 1D) </span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; data:  as.numeric(datasets::discoveries)</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; Type: discrete  | Dimension: 1D </span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;   statistic df p.value cells</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; 1     6.628  4  0.1569     6</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; Final fitted parameters (minimum chi-square on the final cells):</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;  lambda</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt;   3.089</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; Cells - see chi_cells():</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt;  cell observed expected residual contribution</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt;  &lt;= 1       21    18.62   0.5521       0.3048</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt;     2       26    21.73   0.9167       0.8404</span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt;     3       20    22.37  -0.5021       0.2521</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt;     4       12    17.28    -1.27        1.614</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt;     5        7    10.68   -1.126        1.267</span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt;  &gt;= 6       14     9.32    1.533        2.349</span></span></code></pre></div>
+<p>A negative binomial null allows for overdispersion;
+<code>pnbinom</code> is parametrized here by <code>size</code> and
+<code>mu</code>:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(<span class="fu">as.numeric</span>(datasets<span class="sc">::</span>discoveries), <span class="st">&quot;pnbinom&quot;</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>                     <span class="at">phat =</span> <span class="fu">c</span>(<span class="st">&quot;size&quot;</span>, <span class="st">&quot;mu&quot;</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;  Pearson goodness-of-fit test (discrete, 1D)</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; data:  as.numeric(datasets::discoveries)</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;  statistic df p.value cells</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;       4.34  5  0.5016     8</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; Final fitted parameters (minimum chi-square on the final cells):</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt;   size    mu</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt;  6.239 3.059</span></span></code></pre></div>
+</div>
+<div id="two-independent-samples-1" class="section level3">
+<h3>Two independent samples</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">105</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">250</span>, <span class="at">lambda =</span> <span class="dv">2</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">270</span>, <span class="at">lambda =</span> <span class="fl">2.5</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  x, y, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>)</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>res[<span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt;  statistic    p.value         df          K </span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; 15.2116222  0.0333804  7.0000000  8.0000000</span></span></code></pre></div>
+</div>
+</div>
+<div id="continuous-data-two-dimensions" class="section level2">
+<h2>Continuous data: two dimensions</h2>
+<p>Each row is one observation and each column is a coordinate. A joint
+CDF must accept a <strong>vector of coordinates</strong> and return one
+probability. For independent standard normal coordinates, the joint CDF
+is the product of the marginal CDFs.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">106</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(<span class="dv">450</span>), <span class="fu">rnorm</span>(<span class="dv">450</span>, <span class="at">mean =</span> <span class="fl">0.25</span>))</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>normal2_cdf <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">prod</span>(<span class="fu">pnorm</span>(z))</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  x2, <span class="at">y =</span> normal2_cdf, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">5</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>)</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a><span class="co">#&gt;    statistic    p.value df  K</span></span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt; ES  32.86239 0.01734173 18 19</span></span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="co">#&gt; EP  32.94266 0.10528915 24 25</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">107</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(<span class="dv">350</span>), <span class="fu">rnorm</span>(<span class="dv">350</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>y2 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(<span class="dv">380</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">380</span>))</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  x2, y2, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">5</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>)</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">#&gt;    statistic    p.value df  K</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="co">#&gt; ES  21.59365 0.06198656 13 14</span></span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; EP  36.98980 0.04386261 24 25</span></span></code></pre></div>
+<p>For custom two-dimensional cells, specify one boundary vector per
+column:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1071</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(<span class="dv">350</span>), <span class="fu">rnorm</span>(<span class="dv">350</span>, <span class="at">mean =</span> <span class="fl">0.25</span>))</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  x2, <span class="at">y =</span> normal2_cdf,</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="at">bins =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="cn">Inf</span>),</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>              <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="cn">Inf</span>))</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>)</span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>), drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a><span class="co">#&gt;    statistic     p.value df  K</span></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co">#&gt; ES  31.93058 0.006579694 15 16</span></span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="co">#&gt; EP  31.93058 0.006579694 15 16</span></span></code></pre></div>
+</div>
+<div id="discrete-data-two-dimensions" class="section level2">
+<h2>Discrete data: two dimensions</h2>
+<p>The following null treats the two coordinates as independent Poisson
+variables. The joint CDF is again a product of marginal CDFs.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">108</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rpois</span>(<span class="dv">500</span>, <span class="dv">2</span>), <span class="fu">rpois</span>(<span class="dv">500</span>, <span class="dv">3</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>pois2_cdf <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">prod</span>(<span class="fu">ppois</span>(z, <span class="at">lambda =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>)))</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  x2, <span class="at">y =</span> pois2_cdf, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>)</span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>res[<span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="co">#&gt; statistic   p.value        df         K </span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="co">#&gt; 43.195350  0.134096 34.000000 35.000000</span></span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">109</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rpois</span>(<span class="dv">350</span>, <span class="dv">2</span>), <span class="fu">rpois</span>(<span class="dv">350</span>, <span class="dv">2</span>))</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>y2 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rpois</span>(<span class="dv">370</span>, <span class="fl">2.4</span>), <span class="fu">rpois</span>(<span class="dv">370</span>, <span class="dv">2</span>))</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>  x2, y2, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span></span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>)</span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a>res[<span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt;  statistic    p.value         df          K </span></span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt; 38.1765704  0.3707755 36.0000000 37.0000000</span></span></code></pre></div>
+</div>
+<div id="three-dimensional-data" class="section level2">
+<h2>Three-dimensional data</h2>
+<p>The same multidimensional interface handles three or more
+coordinates. Three-dimensional grids can contain many cells, so use a
+sufficient sample size and start with relatively few bins per
+coordinate.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">110</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>x3 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(<span class="dv">850</span>), <span class="fu">rnorm</span>(<span class="dv">850</span>), <span class="fu">rnorm</span>(<span class="dv">850</span>, <span class="fl">0.25</span>))</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>normal3_cdf <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">prod</span>(<span class="fu">pnorm</span>(z))</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  x3, <span class="at">y =</span> normal3_cdf, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>)</span>
+<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a><span class="co">#&gt;    statistic      p.value df  K</span></span>
+<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a><span class="co">#&gt; ES  83.15061 5.326251e-06 34 35</span></span>
+<span id="cb18-10"><a href="#cb18-10" tabindex="-1"></a><span class="co">#&gt; EP 157.20198 5.187016e-10 63 64</span></span>
+<span id="cb18-11"><a href="#cb18-11" tabindex="-1"></a>y3 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(<span class="dv">900</span>, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(<span class="dv">900</span>), <span class="fu">rnorm</span>(<span class="dv">900</span>))</span>
+<span id="cb18-12"><a href="#cb18-12" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb18-13"><a href="#cb18-13" tabindex="-1"></a>  x3, y3, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb18-14"><a href="#cb18-14" tabindex="-1"></a>)</span>
+<span id="cb18-15"><a href="#cb18-15" tabindex="-1"></a>res[, <span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb18-16"><a href="#cb18-16" tabindex="-1"></a><span class="co">#&gt;    statistic      p.value df  K</span></span>
+<span id="cb18-17"><a href="#cb18-17" tabindex="-1"></a><span class="co">#&gt; ES   78.4901 8.825860e-06 32 33</span></span>
+<span id="cb18-18"><a href="#cb18-18" tabindex="-1"></a><span class="co">#&gt; EP  125.5989 4.721479e-06 63 64</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">111</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>x3 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rbinom</span>(<span class="dv">600</span>, <span class="dv">1</span>, <span class="fl">0.5</span>), <span class="fu">rbinom</span>(<span class="dv">600</span>, <span class="dv">1</span>, <span class="fl">0.5</span>),</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>            <span class="fu">rbinom</span>(<span class="dv">600</span>, <span class="dv">1</span>, <span class="fl">0.5</span>))</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>bernoulli3_cdf <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">prod</span>(<span class="fu">pbinom</span>(z, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> <span class="fl">0.5</span>))</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>  x3, <span class="at">y =</span> bernoulli3_cdf, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>)</span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>res[<span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="co">#&gt; statistic   p.value        df         K </span></span>
+<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="co">#&gt; 4.1866667 0.7580436 7.0000000 8.0000000</span></span>
+<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a>y3 <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="fu">rbinom</span>(<span class="dv">650</span>, <span class="dv">1</span>, <span class="fl">0.65</span>), <span class="fu">rbinom</span>(<span class="dv">650</span>, <span class="dv">1</span>, <span class="fl">0.5</span>),</span>
+<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a>            <span class="fu">rbinom</span>(<span class="dv">650</span>, <span class="dv">1</span>, <span class="fl">0.5</span>))</span>
+<span id="cb19-13"><a href="#cb19-13" tabindex="-1"></a>res <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(</span>
+<span id="cb19-14"><a href="#cb19-14" tabindex="-1"></a>  x3, y3, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span></span>
+<span id="cb19-15"><a href="#cb19-15" tabindex="-1"></a>)</span>
+<span id="cb19-16"><a href="#cb19-16" tabindex="-1"></a>res[<span class="fu">c</span>(<span class="st">&quot;statistic&quot;</span>, <span class="st">&quot;p.value&quot;</span>, <span class="st">&quot;df&quot;</span>, <span class="st">&quot;K&quot;</span>)]</span>
+<span id="cb19-17"><a href="#cb19-17" tabindex="-1"></a><span class="co">#&gt;    statistic      p.value           df            K </span></span>
+<span id="cb19-18"><a href="#cb19-18" tabindex="-1"></a><span class="co">#&gt; 2.516673e+01 7.088439e-04 7.000000e+00 8.000000e+00</span></span></code></pre></div>
+</div>
+<div id="a-real-data-example-earthquakes-near-fiji" class="section level2">
+<h2>A real-data example: earthquakes near Fiji</h2>
+<p>The <code>quakes</code> data give the location (longitude, latitude,
+depth) and magnitude of 1,000 earthquakes. Do the locations of stronger
+and weaker earthquakes have the same three-dimensional distribution? The
+formula interface splits the data by a grouping variable with two
+levels.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a>quakes <span class="ot">&lt;-</span> datasets<span class="sc">::</span>quakes</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>quakes<span class="sc">$</span>group <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(quakes<span class="sc">$</span>mag <span class="sc">&gt;=</span> <span class="fu">median</span>(quakes<span class="sc">$</span>mag), <span class="st">&quot;higher&quot;</span>, <span class="st">&quot;lower&quot;</span>))</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>fit <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(<span class="fu">cbind</span>(long, lat, depth) <span class="sc">~</span> group, <span class="at">data =</span> quakes,</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>                            <span class="at">family =</span> <span class="st">&quot;likelihood&quot;</span>, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>))</span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>fit</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="co">#&gt;  Likelihood-ratio two-sample test (continuous, MD)</span></span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="co">#&gt; data:  cbind(long, lat, depth) by group</span></span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="co">#&gt;    statistic df   p.value cells</span></span>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="co">#&gt; ES     112.1 20 7.969e-15    21</span></span>
+<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a><span class="co">#&gt; EP     162.2 33 &lt; 2.2e-16    34</span></span>
+<span id="cb20-13"><a href="#cb20-13" tabindex="-1"></a><span class="co">#&gt; ES = equal-space, EP = equal-probability partition; choose one in advance.</span></span></code></pre></div>
+<p>Both partitions reject equality decisively. The cells with the
+largest contributions show where the two groups differ (<code>x</code>
+is the higher-magnitude group):</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a>cells <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">chi_cells</span>(fit, <span class="st">&quot;EP&quot;</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a><span class="fu">head</span>(cells[<span class="fu">order</span>(<span class="sc">-</span>cells<span class="sc">$</span>contribution), ], <span class="dv">5</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="co">#&gt;            cell  x  y expected_x expected_y residual_x residual_y contribution</span></span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="co">#&gt; 13 R13 (1 cell) 14  0      7.224      6.776   2.521068  -2.603075     18.52616</span></span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a><span class="co">#&gt; 9   R9 (1 cell) 43 12     28.380     26.620   2.744361  -2.833631     16.61218</span></span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a><span class="co">#&gt; 5   R5 (1 cell) 17  1      9.288      8.712   2.530498  -2.612812     16.22326</span></span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a><span class="co">#&gt; 28 R28 (1 cell)  1 13      7.224      6.776  -2.315692   2.391018     12.98580</span></span>
+<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a><span class="co">#&gt; 7   R7 (1 cell) 28  8     18.576     17.424   2.186549  -2.257675     10.52420</span></span></code></pre></div>
+<p>Because the partition is built from the pooled data and then merged,
+a permutation p-value avoids relying on the chi-square
+approximation:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(<span class="fu">cbind</span>(long, lat, depth) <span class="sc">~</span> group, <span class="at">data =</span> quakes,</span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>                     <span class="at">family =</span> <span class="st">&quot;likelihood&quot;</span>, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>                     <span class="at">p_method =</span> <span class="st">&quot;permutation&quot;</span>, <span class="at">B =</span> <span class="dv">999</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a><span class="co">#&gt;  Likelihood-ratio two-sample test (continuous, MD)</span></span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a><span class="co">#&gt; data:  cbind(long, lat, depth) by group</span></span>
+<span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a><span class="co">#&gt;    statistic df p.value cells</span></span>
+<span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a><span class="co">#&gt; ES     112.1 20   0.001    21</span></span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a><span class="co">#&gt; EP     162.2 33   0.001    34</span></span>
+<span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a><span class="co">#&gt; p-values from 999 label permutations.</span></span>
+<span id="cb22-12"><a href="#cb22-12" tabindex="-1"></a><span class="co">#&gt; ES = equal-space, EP = equal-probability partition; choose one in advance.</span></span></code></pre></div>
+</div>
+<div id="other-statistics-permutation-and-bootstrap-p-values" class="section level2">
+<h2>Other statistics, permutation and bootstrap p-values</h2>
+<p><code>family</code> selects a member of the Cressie–Read family <span class="citation">(<a href="#ref-cressieread1984">Cressie and Read
+1984</a>)</span>: <code>&quot;pearson&quot;</code> (default),
+<code>&quot;likelihood&quot;</code> <span class="citation">(the likelihood-ratio
+statistic, <a href="#ref-wilks1938">Wilks 1938</a>)</span>,
+<code>&quot;freeman-tukey&quot;</code>, <code>&quot;modified-likelihood&quot;</code>,
+<code>&quot;neyman&quot;</code>, <code>&quot;cressie-read&quot;</code> (<span class="math inline">\(\lambda = 2/3\)</span>), or <code>&quot;custom&quot;</code>
+with any <code>lambda</code>. For two-sample tests,
+<code>p_method = &quot;permutation&quot;</code> replaces the chi-square
+approximation by <code>B</code> random relabellings of the pooled data;
+<code>seed</code> makes the result reproducible.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">112</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">60</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">70</span>, <span class="at">mean =</span> <span class="fl">0.5</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(x, y, <span class="at">nbins =</span> <span class="dv">5</span>, <span class="at">family =</span> <span class="st">&quot;likelihood&quot;</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a><span class="co">#&gt;  Likelihood-ratio two-sample test (continuous, 1D)</span></span>
+<span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a><span class="co">#&gt; data:  x and y</span></span>
+<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a><span class="co">#&gt;    statistic df p.value cells</span></span>
+<span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a><span class="co">#&gt; ES      4.57  3 0.20615     4</span></span>
+<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a><span class="co">#&gt; EP     8.751  4 0.06764     5</span></span>
+<span id="cb23-12"><a href="#cb23-12" tabindex="-1"></a><span class="co">#&gt; ES = equal-space, EP = equal-probability partition; choose one in advance.</span></span>
+<span id="cb23-13"><a href="#cb23-13" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(x, y, <span class="at">nbins =</span> <span class="dv">5</span>, <span class="at">family =</span> <span class="st">&quot;likelihood&quot;</span>,</span>
+<span id="cb23-14"><a href="#cb23-14" tabindex="-1"></a>                     <span class="at">p_method =</span> <span class="st">&quot;permutation&quot;</span>, <span class="at">B =</span> <span class="dv">999</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb23-15"><a href="#cb23-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb23-16"><a href="#cb23-16" tabindex="-1"></a><span class="co">#&gt;  Likelihood-ratio two-sample test (continuous, 1D)</span></span>
+<span id="cb23-17"><a href="#cb23-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb23-18"><a href="#cb23-18" tabindex="-1"></a><span class="co">#&gt; data:  x and y</span></span>
+<span id="cb23-19"><a href="#cb23-19" tabindex="-1"></a><span class="co">#&gt;    statistic df p.value cells</span></span>
+<span id="cb23-20"><a href="#cb23-20" tabindex="-1"></a><span class="co">#&gt; ES      4.57  3   0.238     4</span></span>
+<span id="cb23-21"><a href="#cb23-21" tabindex="-1"></a><span class="co">#&gt; EP     8.751  4   0.079     5</span></span>
+<span id="cb23-22"><a href="#cb23-22" tabindex="-1"></a><span class="co">#&gt; p-values from 999 label permutations.</span></span>
+<span id="cb23-23"><a href="#cb23-23" tabindex="-1"></a><span class="co">#&gt; ES = equal-space, EP = equal-probability partition; choose one in advance.</span></span></code></pre></div>
+<p>For goodness-of-fit tests, <code>p_method = &quot;bootstrap&quot;</code> gives
+a parametric bootstrap p-value: <code>B</code> samples of the observed
+size are drawn from the fitted null and the complete test, including
+parameter estimation and cell construction, is repeated on each. It does
+not rely on the chi-square approximation or on the degrees of freedom of
+a composite null. Samples are generated automatically for a null given
+by name, a PMF with <code>support</code> or <code>p</code>, and
+one-dimensional data; otherwise supply a generator
+<code>rnull(n, theta)</code>.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_test</span>(<span class="fu">as.numeric</span>(datasets<span class="sc">::</span>discoveries), <span class="st">&quot;ppois&quot;</span>,</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>                     <span class="at">phat =</span> <span class="st">&quot;lambda&quot;</span>, <span class="at">p_method =</span> <span class="st">&quot;bootstrap&quot;</span>, <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-4"><a href="#cb24-4" tabindex="-1"></a><span class="co">#&gt;  Pearson goodness-of-fit test (discrete, 1D)</span></span>
+<span id="cb24-5"><a href="#cb24-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-6"><a href="#cb24-6" tabindex="-1"></a><span class="co">#&gt; data:  as.numeric(datasets::discoveries)</span></span>
+<span id="cb24-7"><a href="#cb24-7" tabindex="-1"></a><span class="co">#&gt;  statistic df p.value cells</span></span>
+<span id="cb24-8"><a href="#cb24-8" tabindex="-1"></a><span class="co">#&gt;      6.628  4   0.225     6</span></span>
+<span id="cb24-9"><a href="#cb24-9" tabindex="-1"></a><span class="co">#&gt; p-values from 199 parametric bootstrap samples from the fitted null.</span></span>
+<span id="cb24-10"><a href="#cb24-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb24-11"><a href="#cb24-11" tabindex="-1"></a><span class="co">#&gt; Final fitted parameters (minimum chi-square on the final cells):</span></span>
+<span id="cb24-12"><a href="#cb24-12" tabindex="-1"></a><span class="co">#&gt;  lambda</span></span>
+<span id="cb24-13"><a href="#cb24-13" tabindex="-1"></a><span class="co">#&gt;   3.089</span></span></code></pre></div>
+</div>
+<div id="power-calculations" class="section level2">
+<h2>Power calculations</h2>
+<p>Power is the probability that a test rejects a false null hypothesis
+at a chosen significance level <code>alpha</code>.
+<code>chi_power()</code> takes a generator of data under the alternative
+and the same null specification as <code>chi_test()</code>. For
+Pearson’s statistic the default is an analytic approximation
+(<code>method = &quot;analytic&quot;</code>), which avoids repeating the test many
+times; <code>method = &quot;simulation&quot;</code> estimates the rejection rate
+over <code>B</code> simulated data sets and works for every
+<code>family</code>.</p>
+<p>The analytic method needs the alternative cell probabilities. With a
+known alternative CDF (<code>alt_cdf</code>) they are computed exactly.
+Otherwise they are estimated from reference data drawn from the
+generator, whose size is chosen automatically so that each cell
+probability has a standard error of about 0.001. When the test’s
+partition depends on the data, as for two-sample and multidimensional
+tests, power is averaged over the partitions of successive reference
+data sets until the Monte Carlo error of the average is below 0.002.
+<code>B</code> is used only by simulation. The examples use
+<code>cores = 1</code>; by default larger calculations run in
+parallel.</p>
+<div id="goodness-of-fit-2" class="section level3">
+<h3>Goodness-of-fit</h3>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="co"># Known alternative CDF: exact alternative cell probabilities.</span></span>
+<span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n) <span class="fu">rnorm</span>(n, <span class="fl">0.3</span>), <span class="st">&quot;pnorm&quot;</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a>                      <span class="at">alt_cdf =</span> <span class="cf">function</span>(z) <span class="fu">pnorm</span>(z, <span class="fl">0.3</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a>                      <span class="at">n =</span> <span class="dv">100</span>, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>))</span>
+<span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a><span class="co">#&gt;      Chi-square goodness-of-fit power calculation (continuous, 1D)</span></span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a><span class="co">#&gt;    method partition nbins K df  power</span></span>
+<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a><span class="co">#&gt;  analytic        ES     5 5  4 0.6217</span></span>
+<span id="cb25-10"><a href="#cb25-10" tabindex="-1"></a><span class="co">#&gt;  analytic        EP     5 5  4 0.6077</span></span>
+<span id="cb25-11"><a href="#cb25-11" tabindex="-1"></a><span class="co">#&gt;  analytic        ES     8 6  5 0.5914</span></span>
+<span id="cb25-12"><a href="#cb25-12" tabindex="-1"></a><span class="co">#&gt;  analytic        EP     8 8  7 0.5352</span></span>
+<span id="cb25-13"><a href="#cb25-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-14"><a href="#cb25-14" tabindex="-1"></a><span class="co">#&gt; Analytic: fixed-alternative approximation; summary() shows the alternatives.</span></span>
+<span id="cb25-15"><a href="#cb25-15" tabindex="-1"></a></span>
+<span id="cb25-16"><a href="#cb25-16" tabindex="-1"></a><span class="co"># Composite null: normal with estimated mean and sd, data from t(4).</span></span>
+<span id="cb25-17"><a href="#cb25-17" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n) <span class="fu">rt</span>(n, <span class="dv">4</span>), <span class="st">&quot;pnorm&quot;</span>, <span class="at">phat =</span> <span class="fu">c</span>(<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;sd&quot;</span>),</span>
+<span id="cb25-18"><a href="#cb25-18" tabindex="-1"></a>                      <span class="at">n =</span> <span class="dv">200</span>, <span class="at">nbins =</span> <span class="dv">8</span>, <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb25-19"><a href="#cb25-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-20"><a href="#cb25-20" tabindex="-1"></a><span class="co">#&gt;      Chi-square goodness-of-fit power calculation (continuous, 1D)</span></span>
+<span id="cb25-21"><a href="#cb25-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-22"><a href="#cb25-22" tabindex="-1"></a><span class="co">#&gt;    method partition nbins K df  power</span></span>
+<span id="cb25-23"><a href="#cb25-23" tabindex="-1"></a><span class="co">#&gt;  analytic        ES     8 8  5 0.4991</span></span>
+<span id="cb25-24"><a href="#cb25-24" tabindex="-1"></a><span class="co">#&gt;  analytic        EP     8 8  5 0.1279</span></span>
+<span id="cb25-25"><a href="#cb25-25" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-26"><a href="#cb25-26" tabindex="-1"></a><span class="co">#&gt; Analytic: fixed-alternative approximation; summary() shows the alternatives.</span></span>
+<span id="cb25-27"><a href="#cb25-27" tabindex="-1"></a></span>
+<span id="cb25-28"><a href="#cb25-28" tabindex="-1"></a><span class="co"># Discrete: Poisson with estimated rate, overdispersed data.</span></span>
+<span id="cb25-29"><a href="#cb25-29" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n) <span class="fu">rnbinom</span>(n, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">mu =</span> <span class="fl">2.5</span>), <span class="st">&quot;ppois&quot;</span>,</span>
+<span id="cb25-30"><a href="#cb25-30" tabindex="-1"></a>                      <span class="at">phat =</span> <span class="st">&quot;lambda&quot;</span>, <span class="at">n =</span> <span class="dv">150</span>, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span>,</span>
+<span id="cb25-31"><a href="#cb25-31" tabindex="-1"></a>                      <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb25-32"><a href="#cb25-32" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-33"><a href="#cb25-33" tabindex="-1"></a><span class="co">#&gt;      Chi-square goodness-of-fit power calculation (discrete, 1D)</span></span>
+<span id="cb25-34"><a href="#cb25-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-35"><a href="#cb25-35" tabindex="-1"></a><span class="co">#&gt;    method K df  power</span></span>
+<span id="cb25-36"><a href="#cb25-36" tabindex="-1"></a><span class="co">#&gt;  analytic 7  5 0.7007</span></span>
+<span id="cb25-37"><a href="#cb25-37" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-38"><a href="#cb25-38" tabindex="-1"></a><span class="co">#&gt; Analytic: fixed-alternative approximation; summary() shows the alternatives.</span></span>
+<span id="cb25-39"><a href="#cb25-39" tabindex="-1"></a></span>
+<span id="cb25-40"><a href="#cb25-40" tabindex="-1"></a><span class="co"># Two dimensions: joint null CDF of a coordinate vector.</span></span>
+<span id="cb25-41"><a href="#cb25-41" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n) <span class="fu">cbind</span>(<span class="fu">rnorm</span>(n, <span class="fl">0.2</span>), <span class="fu">rnorm</span>(n)),</span>
+<span id="cb25-42"><a href="#cb25-42" tabindex="-1"></a>                      <span class="cf">function</span>(z) <span class="fu">prod</span>(<span class="fu">pnorm</span>(z)),</span>
+<span id="cb25-43"><a href="#cb25-43" tabindex="-1"></a>                      <span class="at">alt_cdf =</span> <span class="cf">function</span>(z) <span class="fu">prod</span>(<span class="fu">pnorm</span>(z, <span class="at">mean =</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="dv">0</span>))),</span>
+<span id="cb25-44"><a href="#cb25-44" tabindex="-1"></a>                      <span class="at">n =</span> <span class="dv">300</span>, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>), <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb25-45"><a href="#cb25-45" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-46"><a href="#cb25-46" tabindex="-1"></a><span class="co">#&gt;      Chi-square goodness-of-fit power calculation (continuous, MD)</span></span>
+<span id="cb25-47"><a href="#cb25-47" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-48"><a href="#cb25-48" tabindex="-1"></a><span class="co">#&gt;    method partition nbins  power</span></span>
+<span id="cb25-49"><a href="#cb25-49" tabindex="-1"></a><span class="co">#&gt;  analytic        ES   4x4 0.5296</span></span>
+<span id="cb25-50"><a href="#cb25-50" tabindex="-1"></a><span class="co">#&gt;  analytic        EP   4x4 0.4808</span></span>
+<span id="cb25-51"><a href="#cb25-51" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb25-52"><a href="#cb25-52" tabindex="-1"></a><span class="co">#&gt; Analytic: fixed-alternative approximation; summary() shows the alternatives.</span></span></code></pre></div>
+<p>The fitted-normal example shows how strongly power can depend on the
+partition: ES cells, which are wider in the tails, detect the heavier
+tails of the t distribution far better than EP cells.</p>
+</div>
+<div id="two-samples" class="section level3">
+<h3>Two samples</h3>
+<p>A two-sample generator takes the two sample sizes <code>n</code> and
+<code>m</code> and returns <code>list(x = ..., y = ...)</code>.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n, m) <span class="fu">list</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(n), <span class="at">y =</span> <span class="fu">rnorm</span>(m, <span class="fl">0.3</span>)),</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>                      <span class="at">n =</span> <span class="dv">150</span>, <span class="at">m =</span> <span class="dv">150</span>, <span class="at">nbins =</span> <span class="dv">7</span>, <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="co">#&gt;      Chi-square two-sample power calculation (continuous, 1D)</span></span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a><span class="co">#&gt;    method partition nbins K df  power</span></span>
+<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="co">#&gt;  analytic        ES     7 5  4 0.4649</span></span>
+<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a><span class="co">#&gt;  analytic        EP     7 7  6 0.4065</span></span>
+<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a><span class="co">#&gt; Analytic: fixed-alternative approximation; summary() shows the alternatives.</span></span>
+<span id="cb26-11"><a href="#cb26-11" tabindex="-1"></a></span>
+<span id="cb26-12"><a href="#cb26-12" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n, m) <span class="fu">list</span>(<span class="at">x =</span> <span class="fu">rbinom</span>(n, <span class="dv">4</span>, <span class="fl">0.5</span>),</span>
+<span id="cb26-13"><a href="#cb26-13" tabindex="-1"></a>                                          <span class="at">y =</span> <span class="fu">rbinom</span>(m, <span class="dv">4</span>, <span class="fl">0.57</span>)),</span>
+<span id="cb26-14"><a href="#cb26-14" tabindex="-1"></a>                      <span class="at">n =</span> <span class="dv">250</span>, <span class="at">m =</span> <span class="dv">250</span>, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span>,</span>
+<span id="cb26-15"><a href="#cb26-15" tabindex="-1"></a>                      <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb26-16"><a href="#cb26-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-17"><a href="#cb26-17" tabindex="-1"></a><span class="co">#&gt;      Chi-square two-sample power calculation (discrete, 1D)</span></span>
+<span id="cb26-18"><a href="#cb26-18" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-19"><a href="#cb26-19" tabindex="-1"></a><span class="co">#&gt;    method  power</span></span>
+<span id="cb26-20"><a href="#cb26-20" tabindex="-1"></a><span class="co">#&gt;  analytic 0.7059</span></span>
+<span id="cb26-21"><a href="#cb26-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-22"><a href="#cb26-22" tabindex="-1"></a><span class="co">#&gt; Analytic: fixed-alternative approximation; summary() shows the alternatives.</span></span>
+<span id="cb26-23"><a href="#cb26-23" tabindex="-1"></a></span>
+<span id="cb26-24"><a href="#cb26-24" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n, m) <span class="fu">list</span>(<span class="at">x =</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(n), <span class="fu">rnorm</span>(n)),</span>
+<span id="cb26-25"><a href="#cb26-25" tabindex="-1"></a>                                          <span class="at">y =</span> <span class="fu">cbind</span>(<span class="fu">rnorm</span>(m, <span class="fl">0.3</span>), <span class="fu">rnorm</span>(m))),</span>
+<span id="cb26-26"><a href="#cb26-26" tabindex="-1"></a>                      <span class="at">n =</span> <span class="dv">300</span>, <span class="at">m =</span> <span class="dv">300</span>, <span class="at">nbins =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span id="cb26-27"><a href="#cb26-27" tabindex="-1"></a>                      <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb26-28"><a href="#cb26-28" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-29"><a href="#cb26-29" tabindex="-1"></a><span class="co">#&gt;      Chi-square two-sample power calculation (continuous, MD)</span></span>
+<span id="cb26-30"><a href="#cb26-30" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-31"><a href="#cb26-31" tabindex="-1"></a><span class="co">#&gt;    method partition nbins  power</span></span>
+<span id="cb26-32"><a href="#cb26-32" tabindex="-1"></a><span class="co">#&gt;  analytic        ES   4x4 0.5762</span></span>
+<span id="cb26-33"><a href="#cb26-33" tabindex="-1"></a><span class="co">#&gt;  analytic        EP   4x4 0.5240</span></span>
+<span id="cb26-34"><a href="#cb26-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb26-35"><a href="#cb26-35" tabindex="-1"></a><span class="co">#&gt; Analytic: fixed-alternative approximation; summary() shows the alternatives.</span></span></code></pre></div>
+<p>The same calls work for three-dimensional data and for discrete
+multidimensional data (with <code>pmnull</code> and
+<code>support</code>, as for <code>chi_test()</code>).</p>
+</div>
+<div id="power-curves" class="section level3">
+<h3>Power curves</h3>
+<p>Vectors of scenario parameters <code>par1</code> (and
+<code>par2</code>) give a power curve. They are passed to the generator
+and, matched by name, to <code>alt_cdf</code>:</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n, mu) <span class="fu">rnorm</span>(n, mu), <span class="st">&quot;pnorm&quot;</span>,</span>
+<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>                      <span class="at">alt_cdf =</span> <span class="cf">function</span>(z, mu) <span class="fu">pnorm</span>(z, mu),</span>
+<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a>                      <span class="at">par1 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>),</span>
+<span id="cb27-4"><a href="#cb27-4" tabindex="-1"></a>                      <span class="at">n =</span> <span class="dv">150</span>, <span class="at">nbins =</span> <span class="dv">7</span>, <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb27-6"><a href="#cb27-6" tabindex="-1"></a><span class="co">#&gt;      Chi-square goodness-of-fit power curve (continuous, 1D)</span></span>
+<span id="cb27-7"><a href="#cb27-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb27-8"><a href="#cb27-8" tabindex="-1"></a><span class="co">#&gt;         ES     EP</span></span>
+<span id="cb27-9"><a href="#cb27-9" tabindex="-1"></a><span class="co">#&gt; 0   0.0500 0.0500</span></span>
+<span id="cb27-10"><a href="#cb27-10" tabindex="-1"></a><span class="co">#&gt; 0.1 0.1158 0.1140</span></span>
+<span id="cb27-11"><a href="#cb27-11" tabindex="-1"></a><span class="co">#&gt; 0.2 0.3891 0.3788</span></span>
+<span id="cb27-12"><a href="#cb27-12" tabindex="-1"></a><span class="co">#&gt; 0.3 0.7717 0.7612</span></span>
+<span id="cb27-13"><a href="#cb27-13" tabindex="-1"></a><span class="co">#&gt; 0.4 0.9612 0.9602</span></span></code></pre></div>
+<p>At <code>mu = 0</code> the null hypothesis is true and the power
+equals <code>alpha</code>.</p>
+</div>
+<div id="power-of-the-bootstrap-test" class="section level3">
+<h3>Power of the bootstrap test</h3>
+<p>When the test will use bootstrap p-values, its power can be simulated
+with <code>p_method = &quot;bootstrap&quot;</code>. Running a bootstrap test in
+every replication would need <code>B^2</code> tests; instead the null
+distribution of the statistic is simulated once and every test under the
+alternative is compared with it, so <code>2B</code> tests suffice. For a
+composite null the null samples come from the member of the null family
+closest to the alternative.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_power</span>(<span class="cf">function</span>(n) <span class="fu">rnbinom</span>(n, <span class="at">size =</span> <span class="dv">5</span>, <span class="at">mu =</span> <span class="fl">2.5</span>), <span class="st">&quot;ppois&quot;</span>,</span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>                      <span class="at">phat =</span> <span class="st">&quot;lambda&quot;</span>, <span class="at">n =</span> <span class="dv">150</span>, <span class="at">type =</span> <span class="st">&quot;discrete&quot;</span>,</span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>                      <span class="at">method =</span> <span class="st">&quot;simulation&quot;</span>, <span class="at">p_method =</span> <span class="st">&quot;bootstrap&quot;</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>                      <span class="at">B =</span> <span class="dv">100</span>, <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb28-6"><a href="#cb28-6" tabindex="-1"></a><span class="co">#&gt;      Chi-square goodness-of-fit power calculation (discrete, 1D)</span></span>
+<span id="cb28-7"><a href="#cb28-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb28-8"><a href="#cb28-8" tabindex="-1"></a><span class="co">#&gt;      method power</span></span>
+<span id="cb28-9"><a href="#cb28-9" tabindex="-1"></a><span class="co">#&gt;  simulation  0.64</span></span>
+<span id="cb28-10"><a href="#cb28-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb28-11"><a href="#cb28-11" tabindex="-1"></a><span class="co">#&gt; Simulated: rejection rate of the parametric-bootstrap test (critical values from 100 null samples).</span></span></code></pre></div>
+<p>Compare with the analytic power of the asymptotic test above (about
+0.70); <code>B = 100</code> only keeps the example fast.</p>
+</div>
+</div>
+<div id="sample-size-planning" class="section level2">
+<h2>Sample-size planning</h2>
+<p><code>chi_sample_size()</code> repeatedly calls
+<code>chi_power()</code> to search for the first sample size with
+estimated power at least <code>power</code>. For continuous tests,
+specify a <strong>single</strong> <code>nbins</code> configuration and
+use <code>partition = &quot;ES&quot;</code> or <code>&quot;EP&quot;</code> to select a
+partition. The <code>bins</code> argument to <code>chi_test()</code>
+instead specifies custom cell boundaries. The returned sample size is an
+estimate, particularly when power is simulated.</p>
+<p>The analytic search is fast, especially with a known alternative
+CDF:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_sample_size</span>(<span class="cf">function</span>(n) <span class="fu">rnorm</span>(n, <span class="fl">0.3</span>), <span class="st">&quot;pnorm&quot;</span>,</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>                            <span class="at">alt_cdf =</span> <span class="cf">function</span>(z) <span class="fu">pnorm</span>(z, <span class="fl">0.3</span>),</span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a>                            <span class="at">power =</span> <span class="fl">0.8</span>, <span class="at">nbins =</span> <span class="dv">7</span>, <span class="at">partition =</span> <span class="st">&quot;EP&quot;</span>,</span>
+<span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>                            <span class="at">method =</span> <span class="st">&quot;analytic&quot;</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb29-6"><a href="#cb29-6" tabindex="-1"></a><span class="co">#&gt;      Chi-square sample size calculation</span></span>
+<span id="cb29-7"><a href="#cb29-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb29-8"><a href="#cb29-8" tabindex="-1"></a><span class="co">#&gt;              n = 170</span></span>
+<span id="cb29-9"><a href="#cb29-9" tabindex="-1"></a><span class="co">#&gt;          power = 0.8194</span></span>
+<span id="cb29-10"><a href="#cb29-10" tabindex="-1"></a><span class="co">#&gt;         target = 0.8</span></span>
+<span id="cb29-11"><a href="#cb29-11" tabindex="-1"></a><span class="co">#&gt;         method = analytic</span></span>
+<span id="cb29-12"><a href="#cb29-12" tabindex="-1"></a><span class="co">#&gt;      partition = EP</span></span></code></pre></div>
+<p>With <code>method = &quot;simulation&quot;</code> (the default) the analytic
+estimate is refined by simulated power, which takes longer:</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a>RChiSquare<span class="sc">::</span><span class="fu">chi_sample_size</span>(<span class="cf">function</span>(n) <span class="fu">rnorm</span>(n, <span class="fl">0.3</span>), <span class="st">&quot;pnorm&quot;</span>,</span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>                            <span class="at">alt_cdf =</span> <span class="cf">function</span>(z) <span class="fu">pnorm</span>(z, <span class="fl">0.3</span>),</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>                            <span class="at">power =</span> <span class="fl">0.8</span>, <span class="at">nbins =</span> <span class="dv">7</span>, <span class="at">partition =</span> <span class="st">&quot;EP&quot;</span>,</span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a>                            <span class="at">B =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div>
+</div>
+<div id="compare-analytic-and-simulation-power" class="section level2">
+<h2>Compare analytic and simulation power</h2>
+<p><code>compare_power()</code> accepts the public
+<code>chi_power</code> function and passes the design options to it. It
+calculates both methods; <code>plot = TRUE</code> draws them, which is
+useful over a range of alternatives or bin counts. For a single design a
+table is clearer:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> RChiSquare<span class="sc">::</span><span class="fu">compare_power</span>(</span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a>  RChiSquare<span class="sc">::</span>chi_power,</span>
+<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a>  <span class="at">rxy =</span> <span class="cf">function</span>(n) <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="fl">0.3</span>),</span>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a>  <span class="at">y =</span> <span class="st">&quot;pnorm&quot;</span>, <span class="at">alt_cdf =</span> <span class="cf">function</span>(z) <span class="fu">pnorm</span>(z, <span class="at">mean =</span> <span class="fl">0.3</span>),</span>
+<span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a>  <span class="at">n =</span> <span class="dv">150</span>, <span class="at">nbins =</span> <span class="dv">7</span>, <span class="at">B =</span> <span class="dv">500</span>, <span class="at">cores =</span> <span class="dv">1</span>, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb31-6"><a href="#cb31-6" tabindex="-1"></a>  <span class="at">plot =</span> <span class="cn">FALSE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span></span>
+<span id="cb31-7"><a href="#cb31-7" tabindex="-1"></a>)</span>
+<span id="cb31-8"><a href="#cb31-8" tabindex="-1"></a>d <span class="ot">&lt;-</span> cmp<span class="sc">$</span>plot_data[cmp<span class="sc">$</span>plot_data<span class="sc">$</span>method <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;analytic&quot;</span>, <span class="st">&quot;simulation&quot;</span>), ]</span>
+<span id="cb31-9"><a href="#cb31-9" tabindex="-1"></a>d<span class="sc">$</span>bins <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>bins, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;ES&quot;</span>, <span class="st">&quot;EP&quot;</span>))</span>
+<span id="cb31-10"><a href="#cb31-10" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">xtabs</span>(power <span class="sc">~</span> bins <span class="sc">+</span> method, <span class="at">data =</span> d), <span class="dv">3</span>)</span>
+<span id="cb31-11"><a href="#cb31-11" tabindex="-1"></a><span class="co">#&gt;     method</span></span>
+<span id="cb31-12"><a href="#cb31-12" tabindex="-1"></a><span class="co">#&gt; bins analytic simulation</span></span>
+<span id="cb31-13"><a href="#cb31-13" tabindex="-1"></a><span class="co">#&gt;   ES    0.772      0.752</span></span>
+<span id="cb31-14"><a href="#cb31-14" tabindex="-1"></a><span class="co">#&gt;   EP    0.761      0.742</span></span></code></pre></div>
+<p>With <code>B = 500</code> the simulated values have a Monte Carlo
+standard error of about 0.02.</p>
+</div>
+<div id="practical-guidance" class="section level2">
+<h2>Practical guidance</h2>
+<ul>
+<li><strong>Select the correct problem:</strong> GOF uses a null CDF or
+PMF; two-sample tests use two datasets.</li>
+<li><strong>Specify the data type:</strong> numeric values are not
+necessarily continuous; counts and category codes are discrete.</li>
+<li><strong>Supply one row per multivariate observation:</strong> the
+columns represent coordinates.</li>
+<li><strong>Control cell counts:</strong> very fine partitions can
+create sparse cells; check the resulting merged partition and degrees of
+freedom.</li>
+<li><strong>Choose the partition in advance:</strong> ES and EP results
+can differ because the partitions differ, and there is no universally
+best partition. Selecting the one with the smaller p-value after seeing
+both inflates the Type I error; use <code>partition = &quot;ES&quot;</code> or
+<code>&quot;EP&quot;</code> to report only the chosen one.</li>
+<li><strong>Check the chi-square approximation when in doubt:</strong>
+with estimated parameters, data-dependent cells or sparse
+multidimensional grids, use <code>p_method = &quot;bootstrap&quot;</code>
+(goodness-of-fit) or <code>&quot;permutation&quot;</code> (two samples) instead of
+the asymptotic p-values.</li>
+<li><strong>Treat power estimates as estimates:</strong> repeat
+important simulations with larger <code>B</code> and check stability
+before making study-design decisions.</li>
+<li><strong>Consider other tests:</strong> chi-square tests are general
+but not always the most powerful. Tests based on the empirical
+distribution function and many others are available in ‘Rgof’ and
+‘R2sample’ <span class="citation">(<a href="#ref-rolke2025">Rolke
+2025</a>)</span> for one-dimensional data and in ‘MDgof’ <span class="citation">(<a href="#ref-pkg_MDgof">Rolke 2026b</a>)</span> and
+‘MD2sample’ <span class="citation">(<a href="#ref-pkg_MD2sample">Rolke
+2026a</a>)</span> for multivariate data.</li>
+</ul>
+<p>For argument details, use <code>?RChiSquare::chi_test</code>,
+<code>?RChiSquare::chi_power</code>,
+<code>?RChiSquare::chi_sample_size</code>,
+<code>?RChiSquare::chi_cells</code>, and
+<code>?RChiSquare::compare_power</code>. To find this vignette after
+installing the package, run
+<code>vignette(&quot;getting-started&quot;, package = &quot;RChiSquare&quot;)</code>.</p>
+</div>
+<div id="references" class="section level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-ChernoffLehmann1954" class="csl-entry">
+Chernoff, Herman, and E. L. Lehmann. 1954. <span>“The Use of Maximum
+Likelihood Estimates in Chi-Square Tests for Goodness of Fit.”</span>
+<em>The Annals of Mathematical Statistics</em> 25: 579–86.
+</div>
+<div id="ref-cressieread1984" class="csl-entry">
+Cressie, Noel, and Timothy R. C. Read. 1984. <span>“Multinomial
+Goodness-of-Fit Tests.”</span> <em>Journal of the Royal Statistical
+Society: Series B</em> 46 (3): 440–64.
+</div>
+<div id="ref-fisher1922" class="csl-entry">
+Fisher, Ronald A. 1922. <span>“On the Interpretation of <span class="nocase">χ²</span> from Contingency Tables, and the Calculation of
+P.”</span> <em>Journal of the Royal Statistical Society</em> 85 (1):
+87–94.
+</div>
+<div id="ref-moore_spruill_1975" class="csl-entry">
+Moore, David S., and M. C. Spruill. 1975. <span>“Unified Large-Sample
+Theory of General Chi-Squared Statistics for Tests of Fit.”</span>
+<em>The Annals of Statistics</em> 3 (3): 599–616. <a href="https://doi.org/10.1214/aos/1176343125">https://doi.org/10.1214/aos/1176343125</a>.
+</div>
+<div id="ref-pearson1900" class="csl-entry">
+Pearson, Karl. 1900. <span>“On the Criterion That a Given System of
+Deviations from the Probable in the Case of a Correlated System of
+Variables Is Such That It Can Be Reasonably Supposed to Have Arisen from
+Random Sampling.”</span> <em>The London, Edinburgh, and Dublin
+Philosophical Magazine and Journal of Science</em> 50 (302): 157–75. <a href="https://doi.org/10.1080/14786440009463897">https://doi.org/10.1080/14786440009463897</a>.
+</div>
+<div id="ref-rolke2025" class="csl-entry">
+Rolke, Wolfgang. 2025. <span>“Rgof and R2sample: Testing and
+Benchmarking for the Univariate Goodness-of-Fit and Two-Sample
+Problems.”</span> <em>The R Journal</em> 17 (3): 138–61. <a href="https://doi.org/10.32614/RJ-2025-027">https://doi.org/10.32614/RJ-2025-027</a>.
+</div>
+<div id="ref-pkg_MD2sample" class="csl-entry">
+Rolke, Wolfgang. 2026a. <em>MD2sample: Multivariate Two-Sample
+Tests</em>. <a href="https://CRAN.R-project.org/package=MD2sample">https://CRAN.R-project.org/package=MD2sample</a>.
+</div>
+<div id="ref-pkg_MDgof" class="csl-entry">
+Rolke, Wolfgang. 2026b. <em>MDgof: Various Methods for the
+Goodness-of-Fit Problem in D&gt;1 Dimensions</em>. <a href="https://CRAN.R-project.org/package=MDgof">https://CRAN.R-project.org/package=MDgof</a>.
+</div>
+<div id="ref-wilks1938" class="csl-entry">
+Wilks, Samuel S. 1938. <span>“The Large-Sample Distribution of the
+Likelihood Ratio for Testing Composite Hypotheses.”</span> <em>The
+Annals of Mathematical Statistics</em> 9 (1): 60–62. <a href="https://doi.org/10.1214/aoms/1177732360">https://doi.org/10.1214/aoms/1177732360</a>.
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

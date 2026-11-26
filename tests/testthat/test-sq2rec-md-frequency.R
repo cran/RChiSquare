@@ -1,0 +1,31 @@
+test_that("sq2rec preserves 2D and 3D table coordinates and counts", {
+  a <- table(factor(c(0,0,1),levels=0:2),factor(c(1,2,1),levels=1:2))
+  b <- sq2rec(a)
+  expect_identical(colnames(b),c("vals_x","vals_y","counts"))
+  expect_equal(b[,3],as.numeric(a))
+  expect_equal(sum(b[,3]),3)
+  z <- table(factor(c(0,1,0),levels=0:1),factor(c(1,1,2),levels=1:2),factor(c(2,3,2),levels=2:3))
+  q <- sq2rec(z)
+  expect_identical(colnames(q),c("vals_x","vals_y","vals_z","counts"))
+  expect_equal(q[,4],as.numeric(z))
+  expect_equal(sum(q[,4]),3)
+})
+
+test_that("frequency dimension classification recognizes 2D and 3D", {
+  a <- sq2rec(table(factor(0:1),factor(1:2)))
+  b <- sq2rec(table(factor(0:1),factor(1:2),factor(2:3)))
+  expect_equal(RChiSquare:::.rcs_frequency_dimension(a),2L)
+  expect_equal(RChiSquare:::.rcs_frequency_dimension(b),3L)
+  expect_equal(RChiSquare:::.rcs_master_dimension(a),"MD")
+  expect_equal(RChiSquare:::.rcs_master_dimension(b),"MD")
+})
+
+test_that("chi_test accepts two- and three-way tables directly", {
+  set.seed(1)
+  tab <- table(rpois(200, 1), rpois(200, 2))
+  s <- as.matrix(expand.grid(0:15, 0:15))
+  pm <- function(v) dpois(v[, 1], 1)*dpois(v[, 2], 2)
+  a <- chi_test(tab, pmnull=pm, support=s)
+  b <- chi_test(sq2rec(tab), pmnull=pm, support=s)
+  expect_equal(unclass(a)[["statistic"]], unclass(b)[["statistic"]])
+})
